@@ -10,6 +10,7 @@ import PrestationCard from '../../components/PrestationCard.astro';
 import Faq from '../../components/Faq.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import LocalCta from '../../components/LocalCta.astro';
+import DepannageCallout from '../../components/DepannageCallout.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import MeoBlock from '../../components/MeoBlock.astro';
 import JanneauBlock from '../../components/JanneauBlock.astro';
@@ -271,6 +272,7 @@ const jsonLd = [
           </div>
         )
       }
+      {['volets', 'stores', 'portails-clotures', 'motorisation'].includes(p.slug) && <DepannageCallout class="mt-2" />}
     </div>
   </section>
 

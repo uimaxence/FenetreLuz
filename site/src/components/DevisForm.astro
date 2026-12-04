@@ -11,8 +11,11 @@ interface Props {
   defaultSecteur?: 'jonzac' | 'royan' | 'autre';
   compact?: boolean;
   title?: string;
+  /** Demande d'intervention : pas de choix de projet, équipement en panne, e-mail facultatif. */
+  depannage?: boolean;
 }
-const { defaultProjet, defaultSecteur, compact = false, title } = Astro.props;
+const { defaultProjet, defaultSecteur, compact = false, title, depannage = false } = Astro.props;
+const equipements = ['Volet roulant', 'Volet battant', 'Store', 'Portail / motorisation', 'Porte de garage', 'Fenêtre / porte', 'Autre'];
 const projets = [
   { v: 'fenetres-portes', l: 'Fenêtres & portes' },
   { v: 'veranda-extension', l: 'Véranda / extension' },
@@ -31,22 +34,37 @@ const secteurs = [
 ];
 ---
 
-<form class:list={['dform', { 'dform--compact': compact }]} action="/api/devis/" method="post" data-devis novalidate>
+<form class:list={['dform', { 'dform--compact': compact }]} action="/api/devis/" method="post" data-devis data-mode={depannage ? 'depannage' : 'devis'} novalidate>
   {title && <h2 class="dform__title">{title}</h2>}
   <div data-fields>
-    <fieldset class="dform__group">
-      <legend>Votre projet</legend>
-      <div class="chips">
-        {
-          projets.map((p) => (
-            <label class="chip">
-              <input type="radio" name="projet" value={p.v} checked={defaultProjet === p.v} required />
-              <span>{p.l}</span>
-            </label>
-          ))
-        }
-      </div>
-    </fieldset>
+    {
+      depannage ? (
+        <fieldset class="dform__group">
+          <input type="hidden" name="projet" value="depannage" />
+          <legend>Équipement en panne</legend>
+          <div class="chips">
+            {equipements.map((e) => (
+              <label class="chip">
+                <input type="radio" name="equipement" value={e} required />
+                <span>{e}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ) : (
+        <fieldset class="dform__group">
+          <legend>Votre projet</legend>
+          <div class="chips">
+            {projets.map((p) => (
+              <label class="chip">
+                <input type="radio" name="projet" value={p.v} checked={defaultProjet === p.v} required />
+                <span>{p.l}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )
+    }
 
     <fieldset class="dform__group">
       <legend>Votre secteur</legend>
@@ -72,15 +90,18 @@ const secteurs = [
         <input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required />
       </div>
       <div class="field">
-        <label for="f-email">E-mail</label>
-        <input id="f-email" name="email" type="email" autocomplete="email" required />
+        <label for="f-email">E-mail {depannage && <small>(facultatif)</small>}</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required={!depannage} />
       </div>
       <div class="field">
-        <label for="f-ville">Commune du chantier</label>
+        <label for="f-ville">{depannage ? 'Commune' : 'Commune du chantier'}</label>
         <input id="f-ville" name="ville" type="text" autocomplete="address-level2" placeholder="Ex. Royan, Jonzac, Saintes…" required />
       </div>
       <div class="field field--full">
-        <label for="f-message">Décrivez votre projet <small>(dimensions, nombre de fenêtres, délai souhaité…)</small></label>
+        <label for="f-message">
+          {depannage ? 'Décrivez la panne' : 'Décrivez votre projet'}
+          <small>{depannage ? '(marque si vous la connaissez, ce qui ne fonctionne plus, depuis quand…)' : '(dimensions, nombre de fenêtres, délai souhaité…)'}</small>
+        </label>
         <textarea id="f-message" name="message" rows={compact ? 3 : 5}></textarea>
       </div>
     </div>
@@ -101,7 +122,7 @@ const secteurs = [
 
     <div class="dform__submit">
       <button class="btn btn--primary btn--lg" type="submit">Envoyer ma demande <Icon id="arrow" /></button>
-      <p class="dform__hint">Devis gratuit et sans engagement. Réponse sous 48 h ouvrées.</p>
+      <p class="dform__hint">{depannage ? 'Un technicien vous rappelle pour préciser la panne et fixer le rendez-vous.' : 'Devis gratuit et sans engagement. Réponse sous 48 h ouvrées.'}</p>
     </div>
   </div>
   <p class="dform__status" data-status hidden role="status" aria-live="polite"></p>

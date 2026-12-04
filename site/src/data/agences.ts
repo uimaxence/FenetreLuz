@@ -14,6 +14,8 @@ export type Agence = {
   showroom?: string;
   responsable?: { name: string; role: string; bio: string; photo?: string }; // photo : clé dans src/assets/photos/equipe/
   zoneLabel: string;
+  metaTitle?: string; // remplace le titre de page par défaut
+  materiaux?: { title: string; text: string[]; links: { label: string; href: string }[] }; // bloc « PVC, alu, bois » de la page agence
   intro: string;
   description: string[];
   communes: string[];
@@ -114,6 +116,18 @@ export const agences: Record<'jonzac' | 'royan', Agence> = {
       photo: 'elodie',
     },
     zoneLabel: 'Pays royannais, presqu’île d’Arvert, Marennes-Oléron',
+    metaTitle: 'Menuiserie PVC, alu et bois à Royan — Fenêtres, portes, portails | LUZ',
+    materiaux: {
+      title: 'Menuiserie PVC, aluminium et bois à Royan',
+      text: [
+        'PVC, aluminium, bois ou bois-aluminium : à Royan, le matériau se choisit autant pour la façade que pour l’exposition au sel et au vent. En PVC, nous posons la gamme Littoral de Janneau, conçue pour le climat de la côte et sans entretien. En aluminium, des fenêtres et coulissants Janneau à profils fins, laqués Qualimarine pour le bord de mer.',
+        'Pour les villas et les maisons en pierre, les menuiseries bois Janneau reprennent moulures et petits bois, et les fenêtres bois-aluminium MéO gardent le bois à l’intérieur avec un extérieur aluminium qui ne se repeint pas. Fenêtres, baies vitrées, portes d’entrée et volets sont posés par nos équipes, en rénovation ou en dépose totale.',
+      ],
+      links: [
+        { label: 'Fenêtres à Royan', href: '/fenetre-royan/' },
+        { label: 'Porte d’entrée à Royan', href: '/porte-entree-royan/' },
+      ],
+    },
     intro:
       'Notre agence du pays royannais, à Breuillet, à dix minutes de Royan. Menuiseries alu pour le bord de mer, vérandas, pergolas, portails et stores : un interlocuteur local qui connaît les contraintes du littoral.',
     description: [

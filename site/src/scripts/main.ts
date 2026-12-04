@@ -254,7 +254,9 @@ function initForms() {
         if (status) {
           status.dataset.state = 'ok';
           status.innerHTML =
-            '<strong>Merci, votre demande est bien envoyée.</strong> Un conseiller LUZ vous rappelle sous 48 h ouvrées pour convenir d’un rendez-vous.';
+            form.dataset.mode === 'depannage'
+              ? '<strong>Merci, votre demande est bien envoyée.</strong> Un technicien LUZ vous rappelle pour préciser la panne et fixer le rendez-vous.'
+              : '<strong>Merci, votre demande est bien envoyée.</strong> Un conseiller LUZ vous rappelle sous 48 h ouvrées pour convenir d’un rendez-vous.';
         }
       } catch (err) {
         if (status) {

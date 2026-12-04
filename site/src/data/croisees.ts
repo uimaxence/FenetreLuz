@@ -16,9 +16,95 @@ export type Croisee = {
   realisations: string[];
   faq: Faq[];
   hero: { real: string; i?: number };
+  heroAlt?: string; // texte alternatif de la photo d'en-tête, si l'accord du libellé produit ne convient pas
+  ctaTitle?: string; // titre du bandeau final
 };
 
 export const croisees: Croisee[] = [
+  {
+    slug: 'fenetre-royan',
+    produit: 'Fenêtres',
+    prestation: 'fenetres',
+    ville: 'Royan',
+    agence: 'royan',
+    h1: 'Fenêtres à Royan : PVC, aluminium ou bois',
+    metaTitle: 'Fenêtres à Royan — PVC, aluminium, bois, pose RGE | LUZ Royan',
+    metaDescription:
+      'Remplacement et pose de fenêtres PVC, aluminium, bois et bois-alu à Royan, Saint-Georges-de-Didonne, Saint-Palais, Vaux-sur-Mer et Saujon. Fabricants français MéO et Janneau, entreprise RGE. Devis gratuit.',
+    lead: 'Sur la Côte de Beauté, une fenêtre doit isoler, laisser entrer la lumière et tenir face au sel. Notre agence de Breuillet remplace vos fenêtres en PVC, aluminium, bois ou bois-aluminium, avec des menuiseries françaises MéO et Janneau.',
+    sections: [
+      {
+        title: 'PVC, aluminium ou bois : que choisir à Royan ?',
+        text: [
+          'Le PVC reste le meilleur rapport isolation / prix et ne demande aucun entretien : la gamme Littoral de Janneau est conçue pour le climat de la côte. L’aluminium, laqué Qualimarine en bord de mer, permet des profils fins et de grandes baies coulissantes ouvertes sur le jardin ou sur l’océan.',
+          'Pour les villas royannaises et les maisons en pierre de Saujon ou de la presqu’île d’Arvert, le bois respecte les moulures et les petits bois d’origine. Les fenêtres bois-aluminium MéO associent bois à l’intérieur et aluminium à l’extérieur : c’est ce que nous avons posé dans un appartement du front de mer de Royan.',
+        ],
+      },
+      {
+        title: 'Pose en rénovation ou dépose totale',
+        text: [
+          'En rénovation, la fenêtre neuve se fixe sur le dormant existant s’il est sain : chantier rapide, sans dégât sur les finitions intérieures, comme pour ces fenêtres PVC posées à Saint-Sulpice-de-Royan. En dépose totale, nous retirons l’ancien bâti jusqu’à la maçonnerie pour gagner du vitrage et traiter les ponts thermiques.',
+          'Élodie, responsable de l’agence, vient chez vous pour la première prise de cotes et vous indique la solution adaptée. Notre métreur vérifie les mesures avant la commande, puis nos poseurs salariés installent vos fenêtres.',
+        ],
+      },
+    ],
+    points: [
+      { title: 'MéO et Janneau', text: 'Deux fabricants français, garanties fabricant.' },
+      { title: 'Bord de mer', text: 'Laquage Qualimarine, PVC gamme Littoral.' },
+      { title: 'Entreprise RGE', text: 'MaPrimeRénov’, CEE et TVA à 5,5 % sous conditions.' },
+      { title: 'Showroom à Breuillet', text: 'Ouvrants à manipuler, coloris et vitrages à comparer.' },
+    ],
+    realisations: ['porte-fenetre-meo-front-de-mer-royan', 'fenetres-pvc-renovation-saint-sulpice-de-royan', 'baie-vitree-alu-janneau-saujon'],
+    faq: [
+      { q: 'Combien coûte le remplacement d’une fenêtre à Royan ?', a: 'Pose comprise, comptez de 500 à 900 € pour une fenêtre PVC standard, de 800 à 1 500 € en aluminium et de 1 000 à 2 000 € en bois ou bois-alu, selon les dimensions, le vitrage et le type de pose. Le devis est gratuit, après métré à domicile.' },
+      { q: 'Quelle fenêtre choisir en bord de mer ?', a: 'Un PVC de gamme littorale ou un aluminium laqué Qualimarine, avec une quincaillerie adaptée et un vitrage à contrôle solaire sur les façades très exposées. Le bois-aluminium convient aussi : l’extérieur aluminium protège le bois des embruns.' },
+      { q: 'Peut-on bénéficier d’aides pour changer ses fenêtres ?', a: 'Oui, sous conditions : MaPrimeRénov’, primes CEE et TVA à 5,5 %. Ces aides exigent une entreprise certifiée RGE, ce qui est notre cas ; nous montons le dossier avec vous.' },
+    ],
+    hero: { real: 'baie-vitree-alu-janneau-saujon' },
+    heroAlt: 'Baie vitrée aluminium posée par LUZ dans une façade en pierre à Saujon',
+    ctaTitle: 'Vos fenêtres à Royan&nbsp;: parlons-en.',
+  },
+  {
+    slug: 'porte-entree-royan',
+    produit: 'Porte d’entrée',
+    prestation: 'portes-entree',
+    ville: 'Royan',
+    agence: 'royan',
+    h1: 'Porte d’entrée à Royan : aluminium, bois-alu ou PVC',
+    metaTitle: 'Porte d’entrée à Royan — Alu, bois-alu, PVC, pose sur mesure | LUZ Royan',
+    metaDescription:
+      'Porte d’entrée sur mesure MéO et Janneau posée à Royan, Saint-Georges-de-Didonne, Saint-Palais-sur-Mer, Saujon et La Tremblade : aluminium, bois-alu, PVC, serrure multipoints. Devis gratuit.',
+    lead: 'La porte d’entrée donne le ton de la façade et reçoit le vent et le sel en première ligne. Notre agence de Breuillet la dessine avec vous parmi plus de 380 modèles MéO et Janneau, puis la pose.',
+    sections: [
+      {
+        title: 'Une porte adaptée à votre façade et au littoral',
+        text: [
+          'Deux vantaux vitrés dans l’encadrement en pierre d’une maison royannaise, modèle contemporain anthracite à Saint-Georges-de-Didonne, porte laquée rouge sur une villa de Saint-Palais-sur-Mer : chaque porte est fabriquée sur mesure, dans la couleur et le vitrage de votre choix.',
+          'En bord de mer, nous conseillons l’aluminium ou le bois-aluminium MéO : le bois reste à l’intérieur, l’aluminium protège l’extérieur sans entretien. Le PVC est la solution la plus économique, le bois massif reste possible pour les portes cintrées des maisons anciennes.',
+        ],
+      },
+      {
+        title: 'Isolation, sécurité et pose en une journée',
+        text: [
+          'Panneau à âme isolante, joints périphériques, seuil à rupture de pont thermique : une porte neuve supprime les courants d’air de l’entrée. Toutes nos portes sont livrées avec serrure multipoints, paumelles renforcées et vitrage feuilleté.',
+          'La porte est fabriquée aux cotes exactes de votre tableau. Nos poseurs déposent l’ancienne, calent, étanchent et reprennent les finitions, en une journée dans la plupart des cas.',
+        ],
+      },
+    ],
+    points: [
+      { title: 'Plus de 380 modèles', text: 'MéO et Janneau, contemporains ou traditionnels.' },
+      { title: 'Sécurité', text: 'Serrure multipoints et vitrage feuilleté de série.' },
+      { title: 'Sur mesure', text: 'Tierces, cintres, deux vantaux, dimensions hors standard.' },
+      { title: 'Showroom à Breuillet', text: 'Des portes à voir et à manipuler avant de choisir.' },
+    ],
+    realisations: ['porte-entree-meo-royan', 'porte-entree-meo-apparence-saint-georges-de-didonne', 'porte-entree-meo-saujon', 'porte-entree-meo-phedre-saint-palais-sur-mer', 'porte-entree-meo-ruisseau-la-tremblade'],
+    faq: [
+      { q: 'Quel est le prix d’une porte d’entrée posée à Royan ?', a: 'De 1 800 à 3 000 € pour une porte aluminium ou PVC de qualité, de 3 000 à 6 000 € pour une porte bois-alu MéO ou un modèle sur mesure avec tierce ou cintre, pose comprise. La TVA à 5,5 % s’applique aux portes isolantes en rénovation.' },
+      { q: 'Faut-il des travaux de maçonnerie pour changer la porte ?', a: 'Dans la grande majorité des cas, non : la nouvelle porte est fabriquée aux cotes du tableau existant et posée en une journée, finitions comprises.' },
+      { q: 'Une porte vitrée est-elle sûre ?', a: 'Oui, avec un vitrage feuilleté et une serrure multipoints, ce qui est le standard de nos portes MéO et Janneau. Des vitrages retardateurs d’effraction sont possibles.' },
+    ],
+    hero: { real: 'porte-entree-meo-royan' },
+  },
   {
     slug: 'veranda-royan',
     produit: 'Véranda',

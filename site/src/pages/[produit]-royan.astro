@@ -45,7 +45,7 @@ const jsonLd = [
     lead={c.lead}
     crumbs={[{ label: 'Prestations', href: '/prestations/' }, { label: parent.title, href: `/prestations/${parent.slug}/` }, { label: `${c.produit} à Royan` }]}
     image={hero}
-    imageAlt={`${c.produit} posée par LUZ en pays royannais`}
+    imageAlt={c.heroAlt ?? `${c.produit} posée par LUZ en pays royannais`}
   >
     <div class="hero-ctas">
       <a class="btn btn--primary btn--lg" href="/devis/">Demander un devis <Icon id="arrow" /></a>
@@ -116,7 +116,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <CtaBand agence="royan" title={`Votre ${c.produit.toLowerCase()} à Royan&nbsp;: parlons-en.`} />
+  <CtaBand agence="royan" title={c.ctaTitle ?? `Votre ${c.produit.toLowerCase()} à Royan&nbsp;: parlons-en.`} />
 </Base>
 
 <style>

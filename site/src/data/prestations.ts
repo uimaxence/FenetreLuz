@@ -134,6 +134,7 @@ export const prestations: Prestation[] = [
     ],
     aides: true,
     keywords: ['fenetre pvc', 'fenetre alu', 'fenetre bois', 'renovation fenetre', 'remplacement fenetre', 'fenetre royan', 'fenetre saintes'],
+    croisee: 'fenetre-royan',
   },
   {
     slug: 'portes-entree',
@@ -191,6 +192,7 @@ export const prestations: Prestation[] = [
     ],
     aides: true,
     keywords: ["porte d'entrée", "porte d'entrée alu", "porte d'entrée royan"],
+    croisee: 'porte-entree-royan',
   },
   {
     slug: 'verandas-extensions',

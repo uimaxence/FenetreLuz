@@ -11,6 +11,7 @@ export type Ville = {
   distance: string;
   lead: string;
   paragraphs: string[];
+  sections?: { title: string; text: string[]; href?: string; label?: string }[]; // blocs par produit, sous les paragraphes
   communes: string[];
   prestationsFocus: string[]; // slugs mis en avant
   realisations: string[]; // slugs de chantiers proches
@@ -72,7 +73,7 @@ export const villes: Ville[] = [
     slug: 'ile-oleron',
     name: 'Île d’Oléron',
     h1: 'Menuiserie sur l’île d’Oléron : fenêtres, portails, pergolas',
-    metaTitle: 'Menuiserie sur l’île d’Oléron — Fenêtres, Pergolas, Portails | LUZ Oléron',
+    metaTitle: 'Menuiserie île d’Oléron — Fenêtres, pergolas, portails, volets | LUZ',
     metaDescription:
       'Fenêtres & Vérandas LUZ intervient sur l’île d’Oléron et le bassin de Marennes : fenêtres alu et PVC résistantes aux embruns, portails HORIZAL Qualimarine, pergolas, stores et volets. Devis gratuit depuis notre agence de Royan.',
     agence: 'royan',
@@ -83,10 +84,47 @@ export const villes: Ville[] = [
       'Résidences principales ou secondaires : nous organisons les rendez-vous de métré et de pose selon vos disponibilités, y compris pour des propriétaires qui ne sont pas sur place à l’année, avec un suivi de chantier à distance par photos.',
       'Volets battants alu de couleur, stores bannes à coffre, moustiquaires enroulables : les demandes les plus fréquentes à Saint-Pierre, Dolus, Le Château ou Saint-Trojan sont aussi celles que nous maîtrisons le mieux.',
     ],
+    sections: [
+      {
+        title: 'Pergola bioclimatique sur l’île d’Oléron',
+        text: [
+          'Sur une terrasse oléronaise, la pergola doit d’abord couper le vent d’ouest. Nous posons des pergolas aluminium sur mesure à lames orientables motorisées : les lames se ferment à la première goutte grâce au capteur de pluie et s’ouvrent d’elles-mêmes par grand vent. Coulissants de verre et stores zip ferment un ou deux côtés sans masquer la vue.',
+          'Nous avons notamment posé sur l’île une pergola bioclimatique anthracite, adossée à une maison aux volets bleus, qui abrite le coin repas et le salon de jardin.',
+        ],
+        href: '/prestations/pergolas/',
+        label: 'Nos pergolas bioclimatiques',
+      },
+      {
+        title: 'Fenêtres et baies vitrées face aux embruns',
+        text: [
+          'À Saint-Denis, La Cotinière ou Saint-Trojan, les menuiseries reçoivent le sel toute l’année. Nous posons des fenêtres PVC de la gamme Littoral de Janneau, des fenêtres et coulissants aluminium laqués Qualimarine, et des menuiseries bois ou bois-aluminium MéO pour les maisons de caractère, en rénovation sur dormant existant ou en dépose totale.',
+        ],
+        href: '/prestations/fenetres/',
+        label: 'Nos fenêtres PVC, alu et bois',
+      },
+      {
+        title: 'Portail aluminium et clôture sur mesure',
+        text: [
+          'Les portails HORIZAL sont assemblés mécaniquement, sans soudure, et laqués Qualimarine : pas de point de corrosion, un rinçage à l’eau claire deux fois par an suffit. Battant ou coulissant, motorisé, avec portillon et clôture assortis.',
+        ],
+        href: '/prestations/portails-clotures/',
+        label: 'Nos portails et clôtures',
+      },
+      {
+        title: 'Volets roulants, volets battants et portes de garage',
+        text: [
+          'Volets roulants motorisés Somfy posés en rénovation, volets battants aluminium EHRET pleins ou persiennés dans les couleurs de l’île, portes de garage sectionnelles Gypass : nous posons, et nous dépannons aussi les équipements déjà en place.',
+        ],
+        href: '/prestations/volets/',
+        label: 'Nos volets et portes de garage',
+      },
+    ],
     communes: ['Saint-Pierre-d’Oléron', 'Dolus-d’Oléron', 'Le Château-d’Oléron', 'Saint-Trojan-les-Bains', 'Saint-Georges-d’Oléron', 'Saint-Denis-d’Oléron', 'La Brée-les-Bains', 'Le Grand-Village-Plage', 'Marennes', 'Bourcefranc-le-Chapus'],
     prestationsFocus: ['fenetres', 'portails-clotures', 'pergolas', 'stores', 'volets', 'verandas-extensions'],
     realisations: ['pergola-bioclimatique-ile-oleron', 'portail-portillon-horizal-vaux-sur-mer', 'store-banne-breuillet', 'volets-battants-alu-persiennes-saint-georges-de-didonne'],
     faq: [
+      { q: 'Posez-vous des pergolas bioclimatiques sur l’île d’Oléron ?', a: 'Oui. Nous posons sur toute l’île des pergolas aluminium sur mesure à lames orientables, avec capteurs de pluie et de vent, coulissants de verre et stores zip en option. L’étude et le devis sont gratuits.' },
+      { q: 'Dépannez-vous les volets roulants et les portails sur l’île ?', a: 'Oui, notre service dépannage se déplace sur l’île d’Oléron depuis l’agence de Breuillet, y compris sur des équipements que nous n’avons pas posés.' },
       { q: 'Quelles menuiseries choisir en bord de mer ?', a: 'Aluminium laqué Qualimarine ou PVC de gamme littorale, quincailleries inox, vitrages feuilletés et à contrôle solaire. Pour les portails, un laquage Qualimarine et un assemblage sans soudure sont indispensables.' },
       { q: 'Intervenez-vous pour une résidence secondaire ?', a: 'Oui, nous planifions les interventions selon vos présences sur l’île et vous envoyons un compte rendu photo à la fin du chantier.' },
     ],

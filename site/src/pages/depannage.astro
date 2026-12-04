@@ -8,7 +8,7 @@ import Faq from '../components/Faq.astro';
 import DevisForm from '../components/DevisForm.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../data/site';
-import { agencesList } from '../data/agences';
+import { agences, agencesList } from '../data/agences';
 import { equipePhoto } from '../data/photos';
 const hero = equipePhoto('pose-securite-3');
 const interventions = [
@@ -21,6 +21,10 @@ const interventions = [
   { i: 'moteur', t: 'Domotique & motorisations', d: 'Reprogrammation, télécommandes, box TaHoma.' },
   { i: 'store', t: 'Stores intérieurs & moustiquaires', d: 'Mécanismes, toiles, guidages.' },
 ];
+const secteurs = [
+  { a: agences.jonzac, zone: 'Jonzac et la Haute-Saintonge (Pons, Montendre, Mirambeau, Archiac), Cognac, Barbezieux et le nord de la Gironde jusqu’à Blaye.' },
+  { a: agences.royan, zone: 'Royan et la Côte de Beauté, Saujon, la presqu’île d’Arvert, Marennes, l’île d’Oléron et Saintes.' },
+];
 const faq = [
   { q: 'Intervenez-vous sur des équipements que vous n’avez pas posés ?', a: 'Oui. Notre service dépannage intervient sur tous les volets, stores, portails, portes de garage et menuiseries, quelle que soit la marque ou l’installateur d’origine, dans la mesure où les pièces sont disponibles.' },
   { q: 'Combien coûte une intervention ?', a: `Le forfait déplacement + diagnostic est de ${site.depannage.forfait}. Il comprend la recherche de panne et les petites interventions réalisables sur place. Les pièces et le temps supplémentaire sont chiffrés avant intervention. Voir la grille tarifaire ci-dessus.` },
@@ -30,13 +34,13 @@ const faq = [
 ---
 
 <Base
-  title="Dépannage volets, stores, portails & motorisations à Jonzac et Royan — Forfait 121 € TTC | LUZ"
-  description={`Service dépannage et entretien Fenêtres & Vérandas LUZ : volets roulants, stores, portails, portes de garage, motorisations. Intervention à domicile à Jonzac, Royan et en Charente-Maritime. Forfait diagnostic ${site.depannage.forfait}, même sur des équipements non posés par nous.`}
+  title="Dépannage volets roulants, stores, portails à Royan et Jonzac | LUZ"
+  description={`Service dépannage et entretien Fenêtres & Vérandas LUZ : volets roulants, stores, portails, portes de garage, motorisations. Intervention à domicile autour de Jonzac et de Royan, de Cognac à l’île d’Oléron. Forfait diagnostic ${site.depannage.forfait}, même sur des équipements non posés par nous.`}
 >
   <PageHero
     title="Dépannage & entretien"
     eyebrow="Réparation à domicile"
-    lead="Un dysfonctionnement, une casse après une tempête, un volet bloqué… les pannes arrivent. Notre service dépannage se déplace à Jonzac, Royan et alentours, sur nos installations comme sur celles d’autres installateurs."
+    lead="Un dysfonctionnement, une casse après une tempête, un volet bloqué… les pannes arrivent. Notre service dépannage se déplace chez vous autour de Jonzac et de Royan, de Cognac à l’île d’Oléron, sur nos installations comme sur celles d’autres installateurs."
     crumbs={[{ label: 'Dépannage & entretien' }]}
     image={hero}
     imageAlt="Technicien LUZ intervenant sur une fenêtre en façade"
@@ -100,11 +104,30 @@ const faq = [
     </div>
   </section>
 
+  <section class="section section--green on-dark">
+    <div class="container">
+      <SectionHead eyebrow="Secteur d’intervention" title="Nous venons chez vous, de Cognac à l’île d’Oléron" lead="Appelez l’agence la plus proche : c’est elle qui planifie le passage du technicien." />
+      <div class="grid grid--2">
+        {
+          secteurs.map((s, i) => (
+            <div class="sect reveal" style={`--d:${i * 80}ms`}>
+              <h3>Autour de {s.a.city}</h3>
+              <p>{s.zone}</p>
+              <a class="sect__tel" href={`tel:${s.a.tel}`}>
+                <Icon id="phone" /> {s.a.phone}
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <section class="section section--stone" id="demande">
     <div class="container container--narrow">
       <SectionHead eyebrow="Demande d’intervention" title="Décrivez votre panne" lead="Indiquez l’équipement concerné, la marque si vous la connaissez et le symptôme. Nous vous rappelons rapidement." center />
       <div class="fcard">
-        <DevisForm defaultProjet="depannage" compact />
+        <DevisForm depannage compact />
       </div>
     </div>
   </section>
@@ -116,10 +139,102 @@ const faq = [
     </div>
   </section>
 
-  <CtaBand title="Une urgence&nbsp;? Appelez l’agence la plus proche." text="Jonzac et Royan : nos techniciens interviennent dans toute la Charente-Maritime." primaryHref="#demande" primaryLabel="Demander une intervention" />
+  <CtaBand title="Une urgence&nbsp;? Appelez l’agence la plus proche." text="Jonzac et Royan : nos techniciens se déplacent dans le sud de la Charente-Maritime, l’ouest de la Charente et le nord de la Gironde." primaryHref="#demande" primaryLabel="Demander une intervention" />
+
+  <div class="callbar" data-callbar>
+    {
+      agencesList.map((a) => (
+        <a href={`tel:${a.tel}`}>
+          <Icon id="phone" />
+          <span>
+            <small>Appeler {a.short}</small>
+            {a.phone}
+          </span>
+        </a>
+      ))
+    }
+  </div>
 </Base>
 
 <style>
+  .sect {
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .sect h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.5rem;
+  }
+  .sect p {
+    margin: 0 0 1rem;
+    opacity: 0.88;
+  }
+  .sect__tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 1.35rem;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .sect__tel :global(svg) {
+    color: var(--lime);
+  }
+  /* Barre d'appel fixe, mobile uniquement : le dépannage se règle surtout au téléphone. */
+  .callbar {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .callbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 80;
+      background: var(--green-900);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-shadow: 0 -6px 20px rgba(11, 46, 16, 0.25);
+    }
+    .callbar a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.7rem 0.5rem;
+      color: var(--white);
+      text-decoration: none;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 1.02rem;
+      line-height: 1.15;
+    }
+    .callbar a + a {
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .callbar a :global(svg) {
+      color: var(--lime);
+      font-size: 1.25rem;
+      flex: none;
+    }
+    .callbar small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    /* Laisse la place de la barre sous le pied de page. */
+    :global(body:has([data-callbar])) {
+      padding-bottom: calc(3.6rem + env(safe-area-inset-bottom, 0px));
+    }
+    :global(body:has([data-callbar]) .totop) {
+      bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
   .hero-ctas {
     display: flex;
     flex-wrap: wrap;

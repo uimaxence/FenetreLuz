@@ -1,0 +1,104 @@
+---
+/**
+ * Renvoi vers le service dépannage depuis les pages locales et les prestations (volets, stores, portails…).
+ */
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { agences, agencesList } from '../data/agences';
+interface Props {
+  agence?: 'jonzac' | 'royan';
+  lieu?: string; // ex. « à Royan », « sur l’île d’Oléron »
+  class?: string;
+}
+const { agence, lieu, class: cls, ...rest } = Astro.props;
+const phones = agence ? [agences[agence]] : agencesList;
+---
+
+<aside {...rest} class:list={['depc', 'reveal', cls]}>
+  <span class="depc__ic"><Icon id="depannage" /></span>
+  <div class="depc__txt">
+    <strong>Une panne{lieu ? ` ${lieu}` : ''}&nbsp;?</strong>
+    <p>
+      Volet roulant bloqué, store, portail ou porte de garage en panne : nous réparons aussi les équipements que nous n’avons pas posés. Forfait déplacement et diagnostic {site.depannage.forfait}.
+    </p>
+  </div>
+  <div class="depc__act">
+    <a class="btn btn--green" href="/depannage/">Demander un dépannage <Icon id="arrow" /></a>
+    {
+      phones.map((a) => (
+        <a class="depc__tel" href={`tel:${a.tel}`}>
+          <Icon id="phone" /> {phones.length > 1 && `${a.short} · `}
+          {a.phone}
+        </a>
+      ))
+    }
+  </div>
+</aside>
+
+<style>
+  .depc {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.25rem 1.5rem;
+    align-items: center;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1px solid var(--stone-200);
+    border-left: 4px solid var(--green-500);
+    color: var(--ink);
+  }
+  .depc__ic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius);
+    background: var(--green-50);
+    color: var(--green-700);
+    font-size: 1.6rem;
+  }
+  .depc__txt strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.6rem;
+    line-height: 1.05;
+    color: var(--green-900);
+  }
+  .depc__txt p {
+    margin: 0.35rem 0 0;
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+  .depc__act {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+  .depc__tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--green-900);
+    text-decoration: none;
+  }
+  .depc__tel:hover {
+    text-decoration: underline;
+  }
+  .depc__tel :global(svg) {
+    color: var(--green-500);
+  }
+  @media (max-width: 900px) {
+    .depc {
+      grid-template-columns: auto 1fr;
+    }
+    .depc__act {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

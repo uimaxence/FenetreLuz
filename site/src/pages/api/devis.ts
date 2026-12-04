@@ -44,7 +44,9 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
   // Piège à robots : champ caché rempli → on fait semblant d'accepter.
   if (clean(raw.site_web)) return wantsJson ? json({ ok: true }) : redirect('/devis/merci/', 303);
 
+  const depannage = clean(raw.projet) === 'depannage';
   const data = {
+    equipement: clean(raw.equipement, 80),
     projet: LABELS[clean(raw.projet)] ?? clean(raw.projet) ?? 'Non précisé',
     secteur: LABELS[clean(raw.secteur)] ?? clean(raw.secteur) ?? 'Non précisé',
     nom: clean(raw.nom, 120),
@@ -59,22 +61,24 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
   const errors: string[] = [];
   if (data.nom.length < 2) errors.push('nom');
   if (!/^[+\d][\d\s().-]{6,}$/.test(data.telephone)) errors.push('telephone');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) errors.push('email');
+  // E-mail facultatif pour une demande de dépannage (on rappelle), obligatoire pour un devis.
+  if (!(depannage && !data.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) errors.push('email');
   if (!data.ville) errors.push('ville');
   if (!data.consent) errors.push('consent');
   if (errors.length) {
     return wantsJson ? json({ ok: false, error: `Champs invalides : ${errors.join(', ')}` }, 422) : redirect('/devis/?erreur=1#erreur-envoi', 303);
   }
 
-  const subject = `[fenetresluz.com] ${data.projet} — ${data.nom} (${data.secteur})`;
+  const subject = `[fenetresluz.com] ${data.projet}${data.equipement ? ` ${data.equipement.toLowerCase()}` : ''} — ${data.nom} (${data.secteur})`;
   const text = [
     `Nouvelle demande depuis le site (${data.page || 'page inconnue'})`,
     '',
     `Projet     : ${data.projet}`,
+    ...(data.equipement ? [`Équipement : ${data.equipement}`] : []),
     `Secteur    : ${data.secteur}`,
     `Nom        : ${data.nom}`,
     `Téléphone  : ${data.telephone}`,
-    `E-mail     : ${data.email}`,
+    `E-mail     : ${data.email || '(non renseigné)'}`,
     `Commune    : ${data.ville}`,
     '',
     'Message :',
@@ -95,7 +99,7 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
       await transporter.sendMail({
         from: env('DEVIS_FROM') ?? env('SMTP_USER'),
         to: (env('DEVIS_TO') ?? 'contact@fenetresluz.com').split(',').map((s) => s.trim()),
-        replyTo: `${data.nom} <${data.email}>`,
+        ...(data.email ? { replyTo: `${data.nom} <${data.email}>` } : {}),
         subject,
         text,
       });

@@ -8,6 +8,7 @@ import PrestationCard from '../../components/PrestationCard.astro';
 import RealisationCard from '../../components/RealisationCard.astro';
 import ReviewsBlock from '../../components/ReviewsBlock.astro';
 import DevisForm from '../../components/DevisForm.astro';
+import DepannageCallout from '../../components/DepannageCallout.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { agences, type Agence } from '../../data/agences';
 import { prestationsMenu } from '../../data/prestations';
@@ -26,7 +27,7 @@ const portrait = a.responsable?.photo ? equipePhoto(a.responsable.photo) : undef
 const reals = realisationsByZone(a.slug).sort((x, y) => Number(!!y.featured) - Number(!!x.featured)).slice(0, 6);
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.mapsQuery)}`;
 const villesProches = villes.filter((v) => v.agence === a.slug);
-const title = `Menuiserie à ${a.city} — Fenêtres, Vérandas, Portails | LUZ ${a.city}`;
+const title = a.metaTitle ?? `Menuiserie à ${a.city} — Fenêtres, Vérandas, Portails | LUZ ${a.city}`;
 const description = `Fenêtres & Vérandas LUZ, agence de ${a.city} (${a.address.city}) : fenêtres PVC, alu, bois, portes, vérandas, pergolas, portails, volets, stores. ${a.showroom ?? ''}, devis gratuit, pose par nos équipes. ${a.phone}.`;
 
 const jsonLd = [
@@ -101,6 +102,23 @@ const jsonLd = [
         <SectionHead eyebrow="L’agence" title={`LUZ à ${a.city} : ${a.slug === 'jonzac' ? 'notre agence historique' : 'notre agence du littoral'}`} />
         {a.description.map((d) => <p class="desc__p">{d}</p>)}
         {
+          a.materiaux && (
+            <div class="mat">
+              <h3>{a.materiaux.title}</h3>
+              {a.materiaux.text.map((t) => (
+                <p class="desc__p">{t}</p>
+              ))}
+              <p class="mat__links">
+                {a.materiaux.links.map((l) => (
+                  <a class="link-arrow" href={l.href}>
+                    {l.label} <Icon id="arrow" />
+                  </a>
+                ))}
+              </p>
+            </div>
+          )
+        }
+        {
           a.responsable && (
             <div class="resp">
               {portrait ? (
@@ -138,6 +156,7 @@ const jsonLd = [
       <div class="grid grid--3">
         {prestationsMenu.slice(0, 6).map((p, i) => <PrestationCard prestation={p} delay={(i % 3) * 70} compact />)}
       </div>
+      <DepannageCallout agence={a.slug} lieu={`à ${a.city}`} class="mt-3" />
     </div>
   </section>
 
@@ -216,6 +235,18 @@ const jsonLd = [
     grid-template-columns: 360px 1fr;
     gap: clamp(2rem, 5vw, 4rem);
     align-items: start;
+  }
+  .mat {
+    margin: 2rem 0;
+  }
+  .mat h3 {
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    margin: 0 0 0.75rem;
+  }
+  .mat__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
   }
   .nap {
     position: sticky;

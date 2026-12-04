@@ -75,6 +75,8 @@ export const nav = {
       { label: 'Menuiserie à Saintes', href: '/menuiserie-saintes/' },
       { label: 'Menuiserie à Cognac', href: '/menuiserie-cognac/' },
       { label: 'Menuiserie sur l’île d’Oléron', href: '/menuiserie-ile-oleron/' },
+      { label: 'Fenêtres à Royan', href: '/fenetre-royan/' },
+      { label: 'Porte d’entrée à Royan', href: '/porte-entree-royan/' },
       { label: 'Véranda à Royan', href: '/veranda-royan/' },
       { label: 'Pergola à Royan', href: '/pergola-royan/' },
       { label: 'Portail à Royan', href: '/portail-royan/' },

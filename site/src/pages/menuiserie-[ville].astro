@@ -9,6 +9,7 @@ import AgenceCard from '../components/AgenceCard.astro';
 import Faq from '../components/Faq.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
+import DepannageCallout from '../components/DepannageCallout.astro';
 import { villes, type Ville } from '../data/villes';
 import { agences } from '../data/agences';
 import { prestationBySlug } from '../data/prestations';
@@ -24,6 +25,7 @@ const agence = agences[v.agence];
 const hero = 'real' in v.hero ? realPhoto(v.hero.real, v.hero.i ?? 1) : undefined;
 const prestas = v.prestationsFocus.map(prestationBySlug).filter(Boolean);
 const reals = v.realisations.map(realisationBySlug).filter(Boolean);
+const lieu = v.name.startsWith('Île') ? `sur l’${v.name.replace(/^Î/, 'î')}` : `à ${v.name}`;
 
 const jsonLd = [
   {
@@ -59,11 +61,29 @@ const jsonLd = [
       <div class="vtext reveal">
         <SectionHead eyebrow="Menuisier-installateur" title={`LUZ à ${v.name}`} />
         {v.paragraphs.map((p) => <p class="vtext__p">{p}</p>)}
+        {
+          v.sections?.map((s) => (
+            <div class="vsec">
+              <h3>{s.title}</h3>
+              {s.text.map((t) => (
+                <p>{t}</p>
+              ))}
+              {s.href && (
+                <a class="link-arrow" href={s.href}>
+                  {s.label} <Icon id="arrow" />
+                </a>
+              )}
+            </div>
+          ))
+        }
         <p class="vdist"><Icon id="truck" /> {v.distance}. Déplacement gratuit pour le métré et le devis.</p>
       </div>
       <aside class="vaside reveal" style="--d:100ms">
         <AgenceCard agence={agence} />
       </aside>
+    </div>
+    <div class="container mt-3">
+      <DepannageCallout agence={v.agence} lieu={lieu} />
     </div>
   </section>
 
@@ -137,7 +157,19 @@ const jsonLd = [
     line-height: 1.65;
     color: var(--ink-2);
   }
+  .vsec {
+    margin-top: 2rem;
+  }
+  .vsec h3 {
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    margin: 0 0 0.6rem;
+  }
+  .vsec p {
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
   .vdist {
+    margin-top: 2rem;
     display: flex;
     gap: 0.6rem;
     align-items: center;
