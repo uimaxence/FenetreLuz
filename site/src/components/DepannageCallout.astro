@@ -23,7 +23,7 @@ const phones = agence ? [agences[agence]] : agencesList;
     </p>
   </div>
   <div class="depc__act">
-    <a class="btn btn--green" href="/depannage/">Demander un dépannage <Icon id="arrow" /></a>
+    <a class="btn btn--green" href={agence ? `/depannage/${agence}/` : '/depannage/'}>Demander un dépannage <Icon id="arrow" /></a>
     {
       phones.map((a) => (
         <a class="depc__tel" href={`tel:${a.tel}`}>

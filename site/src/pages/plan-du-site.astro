@@ -21,12 +21,14 @@ const articles = await getCollection('conseils', ({ data }) => !data.draft);
           <li><a href="/prestations/">Toutes les prestations</a></li>
           {prestationsPubliees.map((p) => <li><a href={`/prestations/${p.slug}/`}>{p.title}</a></li>)}
           <li><a href="/depannage/">Dépannage & entretien</a></li>
+          <li><a href="/depannage/royan/">Dépannage à Royan</a></li>
+          <li><a href="/depannage/jonzac/">Dépannage à Jonzac</a></li>
         </ul>
         <h2>Agences & zones</h2>
         <ul>
           {agencesList.map((a) => <li><a href={`/agences/${a.slug}/`}>Menuiserie à {a.city}</a></li>)}
           {villes.map((v) => <li><a href={`/menuiserie-${v.slug}/`}>Menuiserie à {v.name}</a></li>)}
-          {croisees.map((c) => <li><a href={`/${c.slug}/`}>{c.produit} à Royan</a></li>)}
+          {croisees.map((c) => <li><a href={`/${c.slug}/`}>{c.produit} à {c.ville}</a></li>)}
         </ul>
       </div>
       <div>

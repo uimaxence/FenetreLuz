@@ -10,6 +10,7 @@ import Faq from '../components/Faq.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import DepannageCallout from '../components/DepannageCallout.astro';
+import DevisForm from '../components/DevisForm.astro';
 import { villes, type Ville } from '../data/villes';
 import { agences } from '../data/agences';
 import { prestationBySlug } from '../data/prestations';
@@ -41,7 +42,7 @@ const jsonLd = [
 ];
 ---
 
-<Base title={v.metaTitle} description={v.metaDescription} jsonLd={jsonLd}>
+<Base title={v.metaTitle} description={v.metaDescription} jsonLd={jsonLd} agence={v.agence} placename={v.name}>
   <PageHero
     title={v.h1}
     eyebrow={`Nous intervenons à ${v.name}`}
@@ -51,7 +52,7 @@ const jsonLd = [
     imageAlt={`Réalisation LUZ près de ${v.name}`}
   >
     <div class="hero-ctas">
-      <a class="btn btn--primary btn--lg" href="/devis/">Demander un devis <Icon id="arrow" /></a>
+      <a class="btn btn--primary btn--lg" href="#devis">Demander un devis <Icon id="arrow" /></a>
       <a class="btn btn--ghost btn--lg" href={`tel:${agence.tel}`}><Icon id="phone" /> {agence.phone}</a>
     </div>
   </PageHero>
@@ -136,10 +137,29 @@ const jsonLd = [
     </div>
   </section>
 
-  <CtaBand agence={v.agence} title={`Un projet à ${v.name}&nbsp;? Parlons-en.`} />
+  <section class="section" id="devis">
+    <div class="container container--narrow">
+      <SectionHead eyebrow="Devis gratuit" title={`Votre projet ${lieu}`} lead={`Décrivez votre projet : un conseiller de l’agence de ${agence.city} vous rappelle sous 48 h ouvrées pour fixer un rendez-vous.`} center />
+      <div class="form-card">
+        <DevisForm defaultSecteur={v.slug === 'saintes' || v.slug === 'cognac' ? 'autre' : v.agence} compact />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand agence={v.agence} primaryHref="#devis" title={`Un projet à ${v.name}&nbsp;? Parlons-en.`} />
 </Base>
 
 <style>
+  .form-card {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: var(--radius-l);
+    background: var(--white);
+    border: 1px solid var(--stone-200);
+    box-shadow: var(--shadow-s);
+  }
+  #devis {
+    scroll-margin-top: var(--header-h);
+  }
   .hero-ctas {
     display: flex;
     flex-wrap: wrap;

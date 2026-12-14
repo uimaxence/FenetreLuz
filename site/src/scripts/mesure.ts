@@ -6,6 +6,7 @@
 
 type Config = {
   tag: string;
+  ads: string;
   devis: string;
   depannage: string;
   tel: Record<string, string>;
@@ -76,6 +77,7 @@ function charger(c: Config) {
   gtag('consent', 'default', ACCORD);
   gtag('js', new Date());
   gtag('config', c.tag, { cookie_expires: c.cookie });
+  gtag('config', c.ads);
   const s = document.createElement('script');
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(c.tag)}`;

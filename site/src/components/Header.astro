@@ -2,10 +2,19 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { site } from '../data/site';
-import { agencesList } from '../data/agences';
+import { agences, agencesList } from '../data/agences';
 import { prestationsMenu } from '../data/prestations';
 import { villes } from '../data/villes';
 
+interface Props {
+  /** Agence de la page : ses horaires s'affichent dans le bandeau. Par défaut, ceux du siège de Jonzac. */
+  agence?: 'jonzac' | 'royan';
+}
+const horaires = {
+  jonzac: 'Lun.–ven. 9h–12h30 / 14h–18h15 · Sam. 9h–12h',
+  royan: 'Lun. 14h–18h · Mar.–ven. 9h–12h · Sam. sur rendez-vous',
+};
+const agenceHoraires = agences[Astro.props.agence ?? 'jonzac'];
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 const prestationsActive = path.startsWith('/prestations/') || path.startsWith('/depannage/');
@@ -31,7 +40,8 @@ const agencesActive =
       }
     </ul>
     <p class="topbar__hours">
-      <Icon id="clock" /> Lun.–ven. 9h–12h30 / 14h–18h15 · Sam. 9h–12h (Jonzac)
+      <Icon id="clock" />
+      <span><strong>{agenceHoraires.short}</strong>&nbsp;: {horaires[agenceHoraires.slug]}</span>
     </p>
     <ul class="topbar__social">
       <li>
@@ -130,7 +140,7 @@ const agencesActive =
                     villes.map((v) => (
                       <li>
                         <a href={`/menuiserie-${v.slug}/`}>
-                          <Icon id="chevron-right" /> Menuiserie à {v.name}
+                          <Icon id="chevron-right" /> {v.name}
                         </a>
                       </li>
                     ))
@@ -505,6 +515,11 @@ const agencesActive =
     list-style: none;
     padding: 0;
     margin: 0.5rem 0 1rem;
+    columns: 2;
+    column-gap: 1.25rem;
+  }
+  .mega__zones li {
+    break-inside: avoid;
   }
   .mega__zones li a {
     display: inline-flex;

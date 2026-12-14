@@ -63,12 +63,12 @@ const jsonLd = [
 ];
 ---
 
-<Base title={title} description={description} jsonLd={jsonLd}>
+<Base title={title} description={description} jsonLd={jsonLd} agence={a.slug}>
   <PageHero
     title={`Menuiserie à ${a.city}`}
     eyebrow={`${a.name} · ${a.zoneLabel}`}
     lead={a.intro}
-    crumbs={[{ label: 'Agences', href: '/contact/' }, { label: a.name }]}
+    crumbs={[{ label: 'Contact & agences', href: '/contact/' }, { label: a.name }]}
     image={hero}
     imageAlt={`${a.name} — ${a.address.city}`}
   >

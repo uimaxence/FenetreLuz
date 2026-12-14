@@ -30,7 +30,7 @@ export default defineConfig({
       serialize(item) {
         if (item.url === 'https://www.fenetresluz.com/') item.priority = 1.0;
         else if (item.url.includes('/prestations/') || item.url.includes('/agences/')) item.priority = 0.9;
-        else if (/\/(veranda|store|pergola|portail)-royan\//.test(item.url) || item.url.includes('/menuiserie-')) item.priority = 0.85;
+        else if (/-(royan|jonzac)\/$/.test(item.url) && !item.url.includes('/agences/') || item.url.includes('/menuiserie-')) item.priority = 0.85;
         else if (item.url.includes('/realisations/') || item.url.includes('/conseils/')) item.priority = 0.6;
         return item;
       },
@@ -47,9 +47,6 @@ export default defineConfig({
     '/demande-de-devis/': { status: 301, destination: '/devis/' },
     '/accueil-2/': { status: 301, destination: '/' },
     '/maintenance/': { status: 301, destination: '/' },
-    // Anciennes pages de dépannage par agence, encore dans les résultats Google (relevé du 7 déc. 2026)
-    '/depannage/jonzac/': { status: 301, destination: '/depannage/' },
-    '/depannage/royan/': { status: 301, destination: '/depannage/' },
   },
   image: {
     // Formats modernes générés au build par sharp

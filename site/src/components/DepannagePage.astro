@@ -9,6 +9,15 @@ import DevisForm from '../components/DevisForm.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../data/site';
 import { agences, agencesList } from '../data/agences';
+
+interface Props {
+  /** Page locale d'une agence (/depannage/royan/, /depannage/jonzac/) ; sans valeur, la page générale. */
+  agence?: 'jonzac' | 'royan';
+}
+const { agence } = Astro.props;
+const local = agence ? agences[agence] : undefined;
+// Agences affichées : celle de la page locale, sinon les deux.
+const liste = local ? [local] : agencesList;
 import { equipePhoto } from '../data/photos';
 const hero = equipePhoto('pose-securite-3');
 const interventions = [
@@ -21,33 +30,68 @@ const interventions = [
   { i: 'moteur', t: 'Domotique & motorisations', d: 'Reprogrammation, télécommandes, box TaHoma.' },
   { i: 'store', t: 'Stores intérieurs & moustiquaires', d: 'Mécanismes, toiles, guidages.' },
 ];
-const secteurs = [
+const tousSecteurs = [
   { a: agences.jonzac, zone: 'Jonzac et la Haute-Saintonge (Pons, Montendre, Mirambeau, Archiac), Cognac, Barbezieux et le nord de la Gironde jusqu’à Blaye.' },
   { a: agences.royan, zone: 'Royan et la Côte de Beauté, Saujon, la presqu’île d’Arvert, Marennes, l’île d’Oléron et Saintes.' },
 ];
-const faq = [
+const secteurs = local ? tousSecteurs.filter((s) => s.a.slug === local.slug) : tousSecteurs;
+const autre = local ? (local.slug === 'royan' ? agences.jonzac : agences.royan) : undefined;
+
+const textes = local
+  ? {
+      title: `Dépannage volet roulant à ${local.city} — Stores, portails, portes de garage | LUZ`,
+      description: `Volet roulant bloqué, store ou portail en panne à ${local.city} ? Le service dépannage LUZ intervient à domicile depuis l’agence de ${local.commune}, toutes marques. Forfait déplacement et diagnostic ${site.depannage.forfait}.`,
+      h1: `Dépannage de volets roulants à ${local.city}`,
+      eyebrow: `Réparation à domicile · ${local.zoneLabel.split(',')[0]}`,
+      lead:
+        local.slug === 'royan'
+          ? 'Volet roulant bloqué, store déchiré après un coup de vent, portail qui ne s’ouvre plus : nos techniciens partent de l’agence de Breuillet et interviennent à Royan, sur la Côte de Beauté, la presqu’île d’Arvert et jusqu’à l’île d’Oléron, sur nos installations comme sur celles d’autres installateurs.'
+          : 'Volet roulant bloqué, moteur en panne, portail qui ne s’ouvre plus : nos techniciens partent de l’agence de Saint-Germain-de-Lusignan et interviennent à Jonzac, dans toute la Haute-Saintonge, le sud de la Charente et le nord de la Gironde, sur nos installations comme sur celles d’autres installateurs.',
+      secteurTitle: `Nous venons chez vous autour de ${local.city}`,
+      secteurLead: `L’agence de ${local.city} planifie le passage du technicien.`,
+      faqTitle: `Dépannage à ${local.city} : vos questions`,
+      ctaTitle: `Une urgence à ${local.city}&nbsp;? Appelez l’agence.`,
+      ctaText: `Agence de ${local.city}, ${local.address.street}, ${local.address.zip} ${local.address.city}.`,
+    }
+  : {
+      title: 'Dépannage volets roulants, stores, portails à Royan et Jonzac | LUZ',
+      description: `Service dépannage et entretien Fenêtres & Vérandas LUZ : volets roulants, stores, portails, portes de garage, motorisations. Intervention à domicile autour de Jonzac et de Royan, de Cognac à l’île d’Oléron. Forfait diagnostic ${site.depannage.forfait}, même sur des équipements non posés par nous.`,
+      h1: 'Dépannage & entretien',
+      eyebrow: 'Réparation à domicile',
+      lead: 'Un dysfonctionnement, une casse après une tempête, un volet bloqué… les pannes arrivent. Notre service dépannage se déplace chez vous autour de Jonzac et de Royan, de Cognac à l’île d’Oléron, sur nos installations comme sur celles d’autres installateurs.',
+      secteurTitle: 'Nous venons chez vous, de Cognac à l’île d’Oléron',
+      secteurLead: 'Appelez l’agence la plus proche : c’est elle qui planifie le passage du technicien.',
+      faqTitle: 'Dépannage : vos questions',
+      ctaTitle: 'Une urgence&nbsp;? Appelez l’agence la plus proche.',
+      ctaText: 'Jonzac et Royan : nos techniciens se déplacent dans le sud de la Charente-Maritime, l’ouest de la Charente et le nord de la Gironde.',
+    };
+const faqLocale = local
+  ? [
+      { q: `Dans quelles communes intervenez-vous autour de ${local.city} ?`, a: `${local.communes.slice(0, 12).join(', ')} et les communes voisines. En dehors de ce secteur, appelez l’agence : nous vous dirons si un passage est possible.` },
+      { q: `Qui appeler pour un volet roulant bloqué à ${local.city} ?`, a: `L’agence de ${local.city}, au ${local.phone} : elle planifie le passage du technicien. Vous pouvez aussi décrire la panne dans le formulaire, nous vous rappelons.` },
+    ]
+  : [];
+const faqBase = [
   { q: 'Intervenez-vous sur des équipements que vous n’avez pas posés ?', a: 'Oui. Notre service dépannage intervient sur tous les volets, stores, portails, portes de garage et menuiseries, quelle que soit la marque ou l’installateur d’origine, dans la mesure où les pièces sont disponibles.' },
   { q: 'Combien coûte une intervention ?', a: `Le forfait déplacement + diagnostic est de ${site.depannage.forfait}. Il comprend la recherche de panne et les petites interventions réalisables sur place. Les pièces et le temps supplémentaire sont chiffrés avant intervention. Voir la grille tarifaire ci-dessus.` },
   { q: 'Sous quel délai intervenez-vous ?', a: 'Nous planifions l’intervention dans la semaine en général, plus vite en cas d’urgence (volet bloqué ouvert, portail qui ne ferme plus). Appelez l’agence la plus proche.' },
   { q: 'Proposez-vous un contrat d’entretien ?', a: 'Oui : un forfait entretien annuel des ouvertures et fermetures (quincaillerie, joints, ventilation, évacuations) prolonge la durée de vie de vos menuiseries et évite les pannes.' },
 ];
+const faq = [...faqLocale, ...faqBase];
 ---
 
-<Base
-  title="Dépannage volets roulants, stores, portails à Royan et Jonzac | LUZ"
-  description={`Service dépannage et entretien Fenêtres & Vérandas LUZ : volets roulants, stores, portails, portes de garage, motorisations. Intervention à domicile autour de Jonzac et de Royan, de Cognac à l’île d’Oléron. Forfait diagnostic ${site.depannage.forfait}, même sur des équipements non posés par nous.`}
->
+<Base title={textes.title} description={textes.description} agence={agence}>
   <PageHero
-    title="Dépannage & entretien"
-    eyebrow="Réparation à domicile"
-    lead="Un dysfonctionnement, une casse après une tempête, un volet bloqué… les pannes arrivent. Notre service dépannage se déplace chez vous autour de Jonzac et de Royan, de Cognac à l’île d’Oléron, sur nos installations comme sur celles d’autres installateurs."
-    crumbs={[{ label: 'Dépannage & entretien' }]}
+    title={textes.h1}
+    eyebrow={textes.eyebrow}
+    lead={textes.lead}
+    crumbs={local ? [{ label: 'Dépannage & entretien', href: '/depannage/' }, { label: local.city }] : [{ label: 'Dépannage & entretien' }]}
     image={hero}
     imageAlt="Technicien LUZ intervenant sur une fenêtre en façade"
   >
     <div class="hero-ctas">
       <a class="btn btn--primary btn--lg" href="#demande">Demander une intervention <Icon id="arrow" /></a>
-      {agencesList.map((a) => <a class="btn btn--ghost btn--lg" href={`tel:${a.tel}`}><Icon id="phone" /> {a.short} · {a.phone}</a>)}
+      {liste.map((a) => <a class="btn btn--ghost btn--lg" href={`tel:${a.tel}`}><Icon id="phone" /> {a.short} · {a.phone}</a>)}
     </div>
   </PageHero>
 
@@ -106,13 +150,13 @@ const faq = [
 
   <section class="section section--green on-dark">
     <div class="container">
-      <SectionHead eyebrow="Secteur d’intervention" title="Nous venons chez vous, de Cognac à l’île d’Oléron" lead="Appelez l’agence la plus proche : c’est elle qui planifie le passage du technicien." />
-      <div class="grid grid--2">
+      <SectionHead eyebrow="Secteur d’intervention" title={textes.secteurTitle} lead={textes.secteurLead} />
+      <div class:list={['grid', { 'grid--2': secteurs.length > 1 }]}>
         {
           secteurs.map((s, i) => (
             <div class="sect reveal" style={`--d:${i * 80}ms`}>
               <h3>Autour de {s.a.city}</h3>
-              <p>{s.zone}</p>
+              <p>{local ? `${local.communes.join(', ')}.` : s.zone}</p>
               <a class="sect__tel" href={`tel:${s.a.tel}`}>
                 <Icon id="phone" /> {s.a.phone}
               </a>
@@ -120,6 +164,17 @@ const faq = [
           ))
         }
       </div>
+      {
+        local ? (
+          <p class="sect__autre">
+            Vous êtes plutôt du côté de {autre!.city}&nbsp;? <a href={`/depannage/${autre!.slug}/`}>Dépannage à {autre!.city}</a> · <a href="/depannage/">Tout le secteur</a>
+          </p>
+        ) : (
+          <p class="sect__autre">
+            {agencesList.map((a, i) => <>{i > 0 && ' · '}<a href={`/depannage/${a.slug}/`}>Dépannage à {a.city}</a></>)}
+          </p>
+        )
+      }
     </div>
   </section>
 
@@ -127,23 +182,23 @@ const faq = [
     <div class="container container--narrow">
       <SectionHead eyebrow="Demande d’intervention" title="Décrivez votre panne" lead="Indiquez l’équipement concerné, la marque si vous la connaissez et le symptôme. Nous vous rappelons rapidement." center />
       <div class="fcard">
-        <DevisForm depannage compact />
+        <DevisForm depannage compact defaultSecteur={agence} />
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container container--narrow">
-      <SectionHead eyebrow="Questions fréquentes" title="Dépannage : vos questions" center />
+      <SectionHead eyebrow="Questions fréquentes" title={textes.faqTitle} center />
       <Faq items={faq} />
     </div>
   </section>
 
-  <CtaBand title="Une urgence&nbsp;? Appelez l’agence la plus proche." text="Jonzac et Royan : nos techniciens se déplacent dans le sud de la Charente-Maritime, l’ouest de la Charente et le nord de la Gironde." primaryHref="#demande" primaryLabel="Demander une intervention" />
+  <CtaBand agence={agence} title={textes.ctaTitle} text={textes.ctaText} primaryHref="#demande" primaryLabel="Demander une intervention" />
 
   <div class="callbar" data-callbar>
     {
-      agencesList.map((a) => (
+      liste.map((a) => (
         <a href={`tel:${a.tel}`}>
           <Icon id="phone" />
           <span>
@@ -157,6 +212,13 @@ const faq = [
 </Base>
 
 <style>
+  .sect__autre {
+    margin: 1.5rem 0 0;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .sect__autre a {
+    color: var(--lime);
+  }
   .sect {
     padding: 1.5rem;
     border-radius: var(--radius);
@@ -190,7 +252,8 @@ const faq = [
   @media (max-width: 760px) {
     .callbar {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
       position: fixed;
       inset: auto 0 0 0;
       z-index: 80;

@@ -8,6 +8,9 @@ import RealisationCard from '../components/RealisationCard.astro';
 import AgenceCard from '../components/AgenceCard.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
+import DevisForm from '../components/DevisForm.astro';
+import ReviewsBlock from '../components/ReviewsBlock.astro';
+import DepannageCallout from '../components/DepannageCallout.astro';
 import { croisees, type Croisee } from '../data/croisees';
 import { agences } from '../data/agences';
 import { prestationBySlug } from '../data/prestations';
@@ -16,10 +19,13 @@ import { site } from '../data/site';
 import { realPhoto } from '../data/photos';
 
 export function getStaticPaths() {
-  return croisees.map((c) => ({ params: { produit: c.slug.replace(/-royan$/, '') }, props: { c } }));
+  return croisees.map((c) => ({ params: { croisee: c.slug }, props: { c } }));
 }
 const { c } = Astro.props as { c: Croisee };
-const agence = agences.royan;
+const agence = agences[c.agence];
+// Nom du secteur dans les titres et les textes alternatifs.
+const pays = c.agence === 'royan' ? 'pays royannais' : 'Haute-Saintonge';
+const eyebrowPays = c.agence === 'royan' ? 'Pays royannais' : 'Haute-Saintonge';
 const parent = prestationBySlug(c.prestation)!;
 const hero = realPhoto(c.hero.real, c.hero.i ?? 1);
 const reals = c.realisations.map(realisationBySlug).filter(Boolean);
@@ -31,24 +37,24 @@ const jsonLd = [
     name: `${c.produit} à ${c.ville}`,
     serviceType: c.produit,
     description: c.metaDescription,
-    provider: { '@id': `${site.url}/agences/royan/#localbusiness` },
-    areaServed: [{ '@type': 'City', name: 'Royan' }, ...agence.communes.slice(0, 12).map((n) => ({ '@type': 'City', name: n }))],
+    provider: { '@id': `${site.url}/agences/${agence.slug}/#localbusiness` },
+    areaServed: agence.communes.slice(0, 13).map((n) => ({ '@type': 'City', name: n })),
     url: `${site.url}/${c.slug}/`,
   },
 ];
 ---
 
-<Base title={c.metaTitle} description={c.metaDescription} jsonLd={jsonLd}>
+<Base title={c.metaTitle} description={c.metaDescription} jsonLd={jsonLd} agence={agence.slug}>
   <PageHero
     title={c.h1}
-    eyebrow={`${parent.title} · Pays royannais`}
+    eyebrow={`${parent.title} · ${eyebrowPays}`}
     lead={c.lead}
-    crumbs={[{ label: 'Prestations', href: '/prestations/' }, { label: parent.title, href: `/prestations/${parent.slug}/` }, { label: `${c.produit} à Royan` }]}
+    crumbs={[{ label: 'Prestations', href: '/prestations/' }, { label: parent.title, href: `/prestations/${parent.slug}/` }, { label: `${c.produit} à ${c.ville}` }]}
     image={hero}
-    imageAlt={c.heroAlt ?? `${c.produit} posée par LUZ en pays royannais`}
+    imageAlt={c.heroAlt ?? `${c.produit} posée par LUZ en ${pays}`}
   >
     <div class="hero-ctas">
-      <a class="btn btn--primary btn--lg" href="/devis/">Demander un devis <Icon id="arrow" /></a>
+      <a class="btn btn--primary btn--lg" href="#devis">Demander un devis <Icon id="arrow" /></a>
       <a class="btn btn--ghost btn--lg" href={`tel:${agence.tel}`}><Icon id="phone" /> {agence.phone}</a>
     </div>
   </PageHero>
@@ -88,14 +94,21 @@ const jsonLd = [
         <AgenceCard agence={agence} delay={150} />
       </aside>
     </div>
+    {
+      ['volets', 'stores', 'portails-clotures'].includes(c.prestation) && (
+        <div class="container mt-3">
+          <DepannageCallout agence={agence.slug} lieu={`à ${c.ville}`} />
+        </div>
+      )
+    }
   </section>
 
   {
     reals.length > 0 && (
       <section class="section section--stone pattern-rays">
         <div class="container">
-          <SectionHead eyebrow="Réalisations" title={`${c.produit} en pays royannais : nos chantiers`} row>
-            <a class="link-arrow" href={`/realisations/?prestation=${parent.slug}&zone=royan`}>
+          <SectionHead eyebrow="Réalisations" title={c.realisationsTitle ?? `${c.produit} en ${pays} : nos chantiers`} row>
+            <a class="link-arrow" href={`/realisations/?prestation=${parent.slug}&zone=${agence.slug}`}>
               Voir plus <Icon id="arrow" />
             </a>
           </SectionHead>
@@ -111,12 +124,30 @@ const jsonLd = [
 
   <section class="section">
     <div class="container container--narrow">
-      <SectionHead eyebrow="Questions fréquentes" title={`${c.produit} à Royan : vos questions`} center />
+      <SectionHead eyebrow="Questions fréquentes" title={`${c.produit} à ${c.ville} : vos questions`} center />
       <Faq items={c.faq} />
     </div>
   </section>
 
-  <CtaBand agence="royan" title={c.ctaTitle ?? `Votre ${c.produit.toLowerCase()} à Royan&nbsp;: parlons-en.`} />
+  <section class="section section--stone">
+    <div class="container">
+      <SectionHead eyebrow="Avis clients" title={`Ce que disent les clients de l’agence de ${agence.city}`} row>
+        <a class="link-arrow" href="/avis/">Tous les avis <Icon id="arrow" /></a>
+      </SectionHead>
+      <ReviewsBlock limit={3} agence={agence.slug} />
+    </div>
+  </section>
+
+  <section class="section" id="devis">
+    <div class="container container--narrow">
+      <SectionHead eyebrow="Devis gratuit" title={c.formTitle ?? `Votre projet à ${c.ville}`} lead={`Décrivez votre projet : un conseiller de l’agence de ${agence.city} vous rappelle sous 48 h ouvrées pour fixer un rendez-vous.`} center />
+      <div class="form-card">
+        <DevisForm defaultSecteur={agence.slug} defaultProjet={c.projet} compact />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand agence={agence.slug} primaryHref="#devis" title={c.ctaTitle ?? `Votre ${c.produit.toLowerCase()} à ${c.ville}&nbsp;: parlons-en.`} />
 </Base>
 
 <style>
@@ -192,6 +223,16 @@ const jsonLd = [
   .points span {
     font-size: 0.92rem;
     color: rgba(255, 255, 255, 0.75);
+  }
+  .form-card {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: var(--radius-l);
+    background: var(--white);
+    border: 1px solid var(--stone-200);
+    box-shadow: var(--shadow-s);
+  }
+  #devis {
+    scroll-margin-top: var(--header-h);
   }
   @media (max-width: 900px) {
     .cgrid {

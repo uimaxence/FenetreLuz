@@ -371,20 +371,20 @@ export const prestations: Prestation[] = [
   },
   {
     slug: 'volets',
-    nav: 'Volets & portes de garage',
-    title: 'Volets & portes de garage',
-    h1: 'Volets roulants, volets battants et portes de garage',
-    metaTitle: 'Volets roulants, battants alu & portes de garage en Charente-Maritime (17) | LUZ',
+    nav: 'Volets',
+    title: 'Volets roulants & battants',
+    h1: 'Volets roulants et volets battants aluminium',
+    metaTitle: 'Volets roulants et volets battants alu en Charente-Maritime (17) | LUZ',
     metaDescription:
-      'Pose de volets roulants motorisés, volets battants aluminium EHRET et portes de garage Gypass à Jonzac, Royan et en Charente-Maritime. Rénovation sans travaux, motorisation Somfy. Devis gratuit.',
+      'Pose de volets roulants motorisés ou solaires et de volets battants aluminium EHRET à Jonzac, Royan et en Charente-Maritime. Rénovation sans travaux, motorisation Somfy. Devis gratuit.',
     icon: 'volet',
-    card: 'Volets roulants motorisés, battants alu sans entretien, portes de garage sectionnelles : les fermetures qui isolent et sécurisent.',
-    lead: 'Confort d’été, isolation d’hiver, sécurité et façade soignée : volets roulants, volets battants aluminium et portes de garage sont posés par nos équipes, en rénovation comme en neuf.',
+    card: 'Volets roulants motorisés ou solaires, volets battants alu sans entretien : les fermetures qui isolent et sécurisent.',
+    lead: 'Confort d’été, isolation d’hiver, sécurité et façade soignée : volets roulants et volets battants aluminium sont posés par nos équipes, en rénovation comme en neuf.',
     hero: { real: 'volets-battants-alu-ehret-pays-jonzacais' },
     facts: [
       { label: 'Volets roulants', value: 'Janneau, Soprofen — rénovation, bloc-baie, solaire' },
       { label: 'Volets battants', value: 'EHRET, Janneau — aluminium isolant' },
-      { label: 'Portes de garage', value: 'Gypass — sectionnelle, latérale' },
+      { label: 'Pose', value: 'Rénovation sans travaux, bloc-baie' },
       { label: 'Motorisation', value: 'Somfy io / RTS, solaire' },
     ],
     sections: [
@@ -402,19 +402,17 @@ export const prestations: Prestation[] = [
         ],
       },
       {
-        title: 'Portes de garage',
-        images: ['porte-garage-sectionnelle'],
+        title: 'Et la porte de garage ?',
         text: [
-          'Sectionnelle plafond pour libérer l’espace devant le garage, latérale pour conserver la hauteur sous plafond, avec portillon intégré, hublots ou finitions imitation bois : les portes Gypass sont fabriquées sur mesure et motorisées, avec possibilité de raccordement à votre domotique.',
+          'Nous posons aussi des portes de garage Gypass, sectionnelles ou latérales, souvent commandées en même temps que les volets pour assortir la façade. Elles ont leur page : « Portes de garage », dans nos prestations.',
         ],
       },
     ],
     gammes: [
       { title: 'Volets roulants', marque: 'Janneau / Soprofen', text: 'Coffres rénovation, tunnel, bloc-baie, moustiquaire intégrée, motorisation Somfy.' },
       { title: 'Volets battants', marque: 'EHRET', text: 'Aluminium plein, persienné, isolant ; lames fixes ou orientables ; large gamme de coloris.' },
-      { title: 'Portes de garage', marque: 'Gypass', text: 'Sectionnelles plafond ou latérales, portillon, hublots, panneaux lisses, rainurés ou aspect bois.' },
     ],
-    marques: ['janneau', 'ehret', 'soprofen', 'gypass', 'somfy'],
+    marques: ['janneau', 'ehret', 'soprofen', 'somfy'],
     arguments: [
       { title: 'Motorisation Somfy', text: 'Pilotage à la télécommande, à l’application ou par scénarios (fermeture centralisée le soir).' },
       { title: 'Pose sans travaux', text: 'Les volets rénovation se posent en une demi-journée par fenêtre, sans reprise de maçonnerie.' },
@@ -427,7 +425,73 @@ export const prestations: Prestation[] = [
       { q: 'Réparez-vous les volets roulants en panne ?', a: 'Oui : remplacement de moteur, de tablier, de sangle ou de manivelle. Voir notre service dépannage (forfait diagnostic 121 € TTC).' },
     ],
     aides: true,
-    keywords: ['volet roulant', 'volet battant', 'porte de garage', 'volet roulant royan'],
+    keywords: ['volet roulant', 'volet battant', 'volet roulant royan'],
+  },
+  {
+    slug: 'portes-garage',
+    nav: 'Portes de garage',
+    title: 'Portes de garage',
+    h1: 'Portes de garage sectionnelles et latérales sur mesure',
+    metaTitle: 'Porte de garage sectionnelle ou latérale à Royan et Jonzac (17) | LUZ',
+    metaDescription:
+      'Pose de portes de garage Gypass sur mesure à Royan, Jonzac et en Charente-Maritime : sectionnelle plafond, sectionnelle latérale, portillon intégré, motorisation. Fabrication française, devis gratuit.',
+    icon: 'volet',
+    card: 'Sectionnelle plafond ou latérale, avec portillon, motorisée : des portes Gypass fabriquées en France, assorties à votre façade.',
+    lead: 'Une porte de garage s’ouvre plusieurs fois par jour et occupe une bonne part de la façade. Nous posons des portes Gypass fabriquées en France sur mesure, sectionnelles ou latérales, motorisées et assorties à vos menuiseries.',
+    hero: { real: 'porte-garage-sectionnelle-gypass-rouge-pays-jonzacais' },
+    facts: [
+      { label: 'Ouverture', value: 'Sectionnelle plafond ou latérale' },
+      { label: 'Fabricant', value: 'Gypass (France)' },
+      { label: 'Options', value: 'Portillon, hublots, inserts' },
+      { label: 'Motorisation', value: 'Somfy, DEA' },
+    ],
+    sections: [
+      {
+        title: 'Sectionnelle plafond ou latérale : laquelle choisir ?',
+        images: ['porte-garage-sectionnelle'],
+        text: [
+          'La porte sectionnelle plafond remonte à la verticale puis se range sous le plafond : elle ne déborde pas à l’extérieur et libère toute la place devant le garage. C’est la plus répandue.',
+          'La porte sectionnelle latérale coulisse le long du mur du garage, un peu comme une porte à galandage. Elle laisse le plafond libre pour le rangement ou une trappe de combles, et s’entrouvre juste ce qu’il faut pour passer à pied ou sortir un vélo.',
+        ],
+        items: [
+          { title: 'Sectionnelle plafond', text: 'Ouverture verticale, aucun débord sur l’allée, rangement sous le plafond.' },
+          { title: 'Sectionnelle latérale', text: 'Refoulement le long du mur, plafond dégagé, ouverture partielle pour le passage piéton.' },
+        ],
+      },
+      {
+        title: 'Portillon, hublots et finitions',
+        text: [
+          'Le portillon intégré permet d’entrer dans le garage sans ouvrir toute la porte. Hublots pour la lumière, inserts inox, panneaux lisses, rainurés ou d’aspect bois : la porte est fabriquée à vos dimensions, dans une large palette de couleurs.',
+          'Nous l’assortissons à la façade : rouge à inserts inox dans une façade en pierre de taille, vert-de-gris coordonné aux volets d’une maison de pierre, chêne doré pour une porte latérale, blanc avec portillon et hublots.',
+        ],
+      },
+      {
+        title: 'Motorisation et pose',
+        text: [
+          'Les portes sont motorisées et se commandent à la télécommande, ou depuis votre téléphone si la maison est équipée d’une box domotique. Nos équipes déposent l’ancienne porte, basculante ou à battants, posent la nouvelle et règlent la motorisation.',
+          'Notre service dépannage intervient aussi sur les portes de garage déjà en place : ressort, câble, motorisation, panneau endommagé.',
+        ],
+      },
+    ],
+    gammes: [
+      { title: 'Sectionnelle plafond', marque: 'Gypass', text: 'Panneaux lisses, rainurés ou aspect bois, hublots, inserts, portillon intégré.' },
+      { title: 'Sectionnelle latérale', marque: 'Gypass', text: 'Refoulement latéral, ouverture partielle pour le passage piéton, plafond libre.' },
+    ],
+    marques: ['gypass', 'somfy', 'dea'],
+    arguments: [
+      { title: 'Sur mesure', text: 'Chaque porte est fabriquée aux dimensions de votre garage, dans la couleur de vos menuiseries.' },
+      { title: 'Fabrication française', text: 'Gypass fabrique ses portes de garage en France, sur mesure.' },
+      { title: 'Pose par nos salariés', text: 'Dépose de l’ancienne porte, pose, réglage et mise en service de la motorisation.' },
+      { title: 'Dépannage assuré', text: 'Nous intervenons sur toutes les portes de garage, même celles que nous n’avons pas posées.' },
+    ],
+    faq: [
+      { q: 'Quelle différence entre une porte sectionnelle plafond et une porte latérale ?', a: 'La première remonte et se range sous le plafond du garage ; la seconde coulisse le long d’un mur. La latérale garde le plafond libre et permet une ouverture partielle pour passer à pied.' },
+      { q: 'Posez-vous des portes de garage « à galandage » ?', a: 'C’est souvent ainsi que l’on désigne la porte sectionnelle latérale, dont les panneaux se rangent le long du mur du garage. Nous en posons, sur mesure, à Royan comme à Jonzac.' },
+      { q: 'Peut-on avoir un portillon dans la porte de garage ?', a: 'Oui : le portillon intégré permet d’entrer à pied sans ouvrir toute la porte. Nous en avons posé un sur une porte sectionnelle blanche à hublots en pays jonzacais.' },
+      { q: 'Remplacez-vous une porte basculante par une sectionnelle ?', a: 'Oui. Nous déposons l’ancienne porte et posons la sectionnelle sur mesure dans l’ouverture existante, après un métré à domicile. Le devis est gratuit.' },
+      { q: 'Dépannez-vous les portes de garage ?', a: 'Oui : ressort, câble, motorisation ou panneau endommagé, quelle que soit la marque. Voir notre service dépannage (forfait diagnostic 121 € TTC).' },
+    ],
+    keywords: ['porte de garage', 'porte de garage sectionnelle', 'porte de garage latérale', 'porte de garage royan'],
   },
   {
     slug: 'portails-clotures',

@@ -9,6 +9,8 @@
  */
 export const mesure = {
   googleTag: 'G-BDZBKG9237',
+  /** Compte Google Ads : configuré explicitement, pour que les conversions partent même si la destination n'est pas rattachée à la balise côté Google. */
+  googleAds: 'AW-723822044',
   conversions: {
     /** Formulaire de devis ou de contact envoyé. */
     devis: 'AW-723822044/_FYVCIK1i_0BENzLktkC',

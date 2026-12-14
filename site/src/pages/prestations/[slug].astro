@@ -17,7 +17,7 @@ import JanneauBlock from '../../components/JanneauBlock.astro';
 import { prestationsPubliees, type Prestation } from '../../data/prestations';
 import { realisationsByPrestation } from '../../data/realisations';
 import { marqueBySlug } from '../../data/marques';
-import { croiseeBySlug } from '../../data/croisees';
+import { croisees } from '../../data/croisees';
 import { site } from '../../data/site';
 import { realPhoto, realPhotos, equipePhoto } from '../../data/photos';
 
@@ -37,7 +37,8 @@ const galerie = allReals
   .filter((g) => !('real' in p.hero && g.r.slug === p.hero.real && g.i === (p.hero.i ?? 1) - 1))
   .slice(0, 8);
 const marques = p.marques.map(marqueBySlug).filter(Boolean);
-const croisee = p.croisee ? croiseeBySlug(p.croisee) : undefined;
+// Pages locales du produit (Royan, Jonzac), dans l'ordre du fichier de données.
+const locales = croisees.filter((c) => c.prestation === p.slug);
 const others = prestationsPubliees.filter((x) => x.slug !== p.slug).slice(0, 3);
 
 const jsonLd = [
@@ -247,18 +248,22 @@ const jsonLd = [
         contact={p.marques.includes('concept-alu') ? 'Steve Peponnet, responsable de l’activité Concept Alu, vous reçoit dans nos deux showrooms et se déplace chez vous pour l’étude.' : undefined}
       />
       {
-        (croisee || p.aides) && (
-          <div class="grid grid--2 mt-2">
-            {croisee && (
-              <a class="callout reveal" href={`/${croisee.slug}/`}>
-                <span class="tag">Sur le littoral</span>
-                <strong>{croisee.produit} à Royan</strong>
-                <span>Conseils spécifiques au bord de mer, réalisations en pays royannais et agence de Breuillet.</span>
+        (locales.length > 0 || p.aides) && (
+          <div class:list={['grid', locales.length + (p.aides ? 1 : 0) > 2 ? 'grid--3' : 'grid--2', 'mt-2']}>
+            {locales.map((c) => (
+              <a class="callout reveal" href={`/${c.slug}/`}>
+                <span class="tag">{c.agence === 'royan' ? 'Sur le littoral' : 'En Haute-Saintonge'}</span>
+                <strong>{c.produit} à {c.ville}</strong>
+                <span>
+                  {c.agence === 'royan'
+                    ? 'Conseils spécifiques au bord de mer, réalisations en pays royannais et agence de Breuillet.'
+                    : 'Réalisations autour de Jonzac, showroom de 200 m² à Saint-Germain-de-Lusignan.'}
+                </span>
                 <span class="link-arrow">
                   Lire la page <Icon id="arrow" />
                 </span>
               </a>
-            )}
+            ))}
             {p.aides && (
               <a class="callout callout--lime reveal" href="/aides-financement/" style="--d:80ms">
                 <span class="tag">Aides & financement</span>
@@ -272,7 +277,7 @@ const jsonLd = [
           </div>
         )
       }
-      {['volets', 'stores', 'portails-clotures', 'motorisation'].includes(p.slug) && <DepannageCallout class="mt-2" />}
+      {['volets', 'portes-garage', 'stores', 'portails-clotures', 'motorisation'].includes(p.slug) && <DepannageCallout class="mt-2" />}
     </div>
   </section>
 

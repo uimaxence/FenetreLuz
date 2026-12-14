@@ -1,0 +1,12 @@
+---
+/** Dépannage par agence : /depannage/royan/ et /depannage/jonzac/ (pages de destination des campagnes Dépannage). */
+import DepannagePage from '../../components/DepannagePage.astro';
+import { agencesList } from '../../data/agences';
+
+export function getStaticPaths() {
+  return agencesList.map((a) => ({ params: { agence: a.slug } }));
+}
+const { agence } = Astro.params as { agence: 'jonzac' | 'royan' };
+---
+
+<DepannagePage agence={agence} />
