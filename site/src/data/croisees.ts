@@ -402,7 +402,7 @@ export const croisees: Croisee[] = [
       {
         title: 'Un showroom de 200 m² aux portes de Jonzac',
         text: [
-          'À Saint-Germain-de-Lusignan, à deux minutes du centre de Jonzac, vous manipulez les ouvrants MéO et Janneau, comparez les matériaux, les coloris et les vitrages, et repartez avec un chiffrage clair. Le showroom est ouvert du lundi au vendredi et le samedi matin.',
+          'À Saint-Germain-de-Lusignan, à deux minutes du centre de Jonzac, vous manipulez les ouvrants MéO et Janneau, comparez les matériaux, les coloris et les vitrages, et repartez avec un chiffrage clair. Le showroom est ouvert du lundi au vendredi, et le samedi sur rendez-vous.',
         ],
       },
       {

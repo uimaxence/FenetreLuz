@@ -35,13 +35,12 @@ export const agences: Record<'jonzac' | 'royan', Agence> = {
     tel: '+33546704838',
     email: 'contact@fenetresluz.com',
     hours: [
-      { days: 'Lundi – Vendredi', time: '9h00 – 12h30 / 14h00 – 18h15' },
-      { days: 'Samedi', time: '9h00 – 12h00' },
+      { days: 'Lundi – Vendredi', time: '9h00 – 12h30 / 14h00 – 18h00' },
+      { days: 'Samedi', time: 'Sur rendez-vous' },
     ],
     openingHoursSpecification: [
       { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '12:30' },
-      { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '14:00', closes: '18:15' },
-      { days: ['Saturday'], opens: '09:00', closes: '12:00' },
+      { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '14:00', closes: '18:00' },
     ],
     mapsQuery: 'Fenêtres et Vérandas LUZ, 14 Bis route de Saint-Genis, 17500 Saint-Germain-de-Lusignan',
     showroom: 'Showroom de 200 m²',
