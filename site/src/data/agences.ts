@@ -99,11 +99,11 @@ export const agences: Record<'jonzac' | 'royan', Agence> = {
     email: 'contact@fenetresluz.com',
     hours: [
       { days: 'Lundi', time: '14h00 – 18h00' },
-      { days: 'Mardi – Vendredi', time: '9h00 – 12h00' },
+      { days: 'Mardi – Vendredi', time: '9h00 – 12h00 / 14h00 – 18h00' },
       { days: 'Samedi', time: 'Sur rendez-vous' },
     ],
     openingHoursSpecification: [
-      { days: ['Monday'], opens: '14:00', closes: '18:00' },
+      { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '14:00', closes: '18:00' },
       { days: ['Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '12:00' },
     ],
     mapsQuery: 'Fenêtres et Vérandas LUZ, 54C route du Magarin, 17920 Breuillet',
